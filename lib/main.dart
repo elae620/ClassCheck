@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:classcheck/core/config/env.dart';
 import 'package:classcheck/core/router/app_router.dart';
 import 'package:classcheck/core/supabase/secure_local_storage.dart';
+import 'package:classcheck/core/supabase/timeout_client.dart';
 import 'package:classcheck/core/theme/app_theme.dart';
 
 Future<void> main() async {
@@ -29,6 +30,8 @@ Future<void> main() async {
     publishableKey: Env.supabaseAnonKey,
     // La session est chiffrée (Keystore Android) au lieu des SharedPreferences.
     authOptions: FlutterAuthClientOptions(localStorage: SecureLocalStorage()),
+    // Délai maximal de 20 s par requête (sinon ≈ 2 min sur un réseau mobile instable).
+    httpClient: TimeoutClient(),
   );
 
   runApp(const ProviderScope(child: ClassCheckApp()));

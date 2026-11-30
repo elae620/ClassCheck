@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'package:classcheck/core/supabase/timeout_client.dart';
+
 /// Libellés français des codes d'erreur renvoyés par les fonctions SQL (RPC).
 const libellesCodes = <String, String>{
   // Étape 1 : scan du QR
@@ -61,8 +63,16 @@ const libellesCodes = <String, String>{
 
 /// Convertit n'importe quelle erreur en message lisible pour l'utilisateur.
 String messageErreur(Object erreur) {
+  // Réseau d'abord : Supabase emballe les erreurs réseau dans AuthException
+  // (AuthRetryableFetchException) ou PostgrestException, avec le texte brut
+  // « ClientException with SocketException… » qui s'affichait tel quel.
+  if (estErreurReseau(erreur)) return messageReseau;
   if (erreur is AuthException) {
     final m = erreur.message.toLowerCase();
+    if (m.contains('email rate limit')) {
+      return 'Trop d\'e-mails de confirmation envoyés. Réessayez dans une heure '
+          'ou demandez au directeur de créer votre compte.';
+    }
     if (m.contains('invalid login')) return 'E-mail ou mot de passe incorrect.';
     if (m.contains('already registered') || m.contains('already been registered')) {
       return 'Un compte existe déjà avec cet e-mail.';
@@ -77,15 +87,29 @@ String messageErreur(Object erreur) {
   if (erreur is PostgrestException) {
     return libellesCodes[erreur.message] ?? 'Erreur serveur : ${erreur.message}';
   }
-  if (erreur is SocketException || erreur is TimeoutException) {
-    return 'Connexion impossible. Vérifiez votre accès à Internet.';
-  }
   final texte = erreur.toString();
   for (final entree in libellesCodes.entries) {
     if (texte.contains(entree.key)) return entree.value;
   }
-  if (texte.contains('ClientException') || texte.contains('SocketException')) {
-    return 'Connexion impossible. Vérifiez votre accès à Internet.';
-  }
   return 'Une erreur est survenue. Réessayez.';
+}
+
+const messageReseau = 'Le serveur ne répond pas. Vérifiez votre connexion Internet '
+    '(essayez le Wi-Fi si les données mobiles sont faibles), puis réessayez.';
+
+/// Vrai pour une coupure réseau, un délai dépassé ou un serveur injoignable,
+/// quelle que soit l'enveloppe (Auth, Postgrest, http, dart:io).
+bool estErreurReseau(Object erreur) {
+  if (erreur is SocketException || erreur is TimeoutException || erreur is HandshakeException) {
+    return true;
+  }
+  final t = (erreur is AuthException ? erreur.message : erreur.toString()).toLowerCase();
+  return erreur is AuthRetryableFetchException ||
+      t.contains('socketexception') ||
+      t.contains('clientexception') ||
+      t.contains('connection timed out') ||
+      t.contains('connection refused') ||
+      t.contains('failed host lookup') ||
+      t.contains('network is unreachable') ||
+      t.contains(TimeoutClient.marqueur);
 }
