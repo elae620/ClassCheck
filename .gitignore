@@ -38,3 +38,7 @@ ios/Runner/GeneratedPluginRegistrant.*
 # --- Divers ---
 .DS_Store
 *.log
+
+# --- Notes de révision personnelles (gardées en local, hors GitHub) ---
+docs/
+RESTE_A_FAIRE.md
