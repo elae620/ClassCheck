@@ -11,6 +11,9 @@ déclarer sa présence à distance. Chaque étape est tracée dans un **journal 
 
 ---
 
+**Documentation :** [cas d'utilisation par rôle](docs/CAS_UTILISATION.md) ·
+[guide des fichiers](docs/GUIDE_DES_FICHIERS.md) (rôle de chaque fichier du code).
+
 ## 1. Prérequis
 
 - Flutter stable (≥ 3.27, Dart ≥ 3.6) et Android Studio avec le plugin Flutter
