@@ -13,9 +13,20 @@ import 'package:classcheck/features/auth/presentation/main_screen.dart';
 import 'package:classcheck/features/auth/presentation/profil_screen.dart';
 import 'package:classcheck/core/models/presence.dart';
 import 'package:classcheck/features/director/presentation/directeur_tableau_screen.dart';
-import 'package:classcheck/features/director/presentation/director_screens.dart';
-import 'package:classcheck/features/student/presentation/demandes_screens.dart';
-import 'package:classcheck/features/teacher/presentation/suivi_screens.dart';
+import 'package:classcheck/features/director/presentation/etudiants_a_risque_screen.dart';
+import 'package:classcheck/features/director/presentation/audit_screen.dart';
+import 'package:classcheck/features/director/presentation/regles_screen.dart';
+import 'package:classcheck/features/director/presentation/gestion_screen.dart';
+import 'package:classcheck/features/director/presentation/export_screen.dart';
+import 'package:classcheck/features/student/presentation/auto_declaration_screen.dart';
+import 'package:classcheck/features/student/presentation/nouvelle_reclamation_screen.dart';
+import 'package:classcheck/features/student/presentation/mes_reclamations_screen.dart';
+import 'package:classcheck/features/student/presentation/notifications_screen.dart';
+import 'package:classcheck/features/teacher/presentation/correction_screen.dart';
+import 'package:classcheck/features/teacher/presentation/validation_auto_declarations_screen.dart';
+import 'package:classcheck/features/reclamations/presentation/reclamations_a_traiter_screen.dart';
+import 'package:classcheck/features/reclamations/presentation/reclamation_detail_screen.dart';
+import 'package:classcheck/features/teacher/presentation/statistiques_screen.dart';
 import 'package:classcheck/features/face/presentation/visage_capture_screen.dart';
 import 'package:classcheck/features/face/presentation/visage_enregistre_screen.dart';
 import 'package:classcheck/features/face/presentation/visage_intro_screen.dart';
@@ -80,7 +91,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/etudiant/historique', builder: (_, __) => const HistoriqueScreen()),
       GoRoute(
         path: '/etudiant/auto-declaration',
-        builder: (_, s) => AutoDeclarationScreen(seanceId: s.extra is String ? s.extra as String : null),
+        builder: (_, s) =>
+            AutoDeclarationScreen(seanceId: s.extra is String ? s.extra as String : null),
       ),
       GoRoute(
         path: '/etudiant/reclamation/nouvelle',
@@ -122,9 +134,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/enseignant/auto-declarations',
-        builder: (_, __) => const AutoDeclarationsEnseignantScreen(),
+        builder: (_, __) => const ValidationAutoDeclarationsScreen(),
       ),
-      GoRoute(path: '/enseignant/reclamations', builder: (_, __) => const ReclamationsSuiviScreen()),
+      GoRoute(
+          path: '/enseignant/reclamations', builder: (_, __) => const ReclamationsATraiterScreen()),
       GoRoute(
         path: '/enseignant/reclamation/:id',
         builder: (_, s) => ReclamationDetailScreen(id: s.pathParameters['id']!),
@@ -136,7 +149,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/directeur/risque', builder: (_, __) => const EtudiantsARisqueScreen()),
       GoRoute(
         path: '/directeur/reclamations',
-        builder: (_, __) => const ReclamationsSuiviScreen(directeur: true),
+        builder: (_, __) => const ReclamationsATraiterScreen(directeur: true),
       ),
       GoRoute(
         path: '/directeur/reclamation/:id',

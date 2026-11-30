@@ -152,10 +152,15 @@ VisageAligne preparerVisage(RequeteVisage r) {
   final image = img.bakeOrientation(decode);
   final y = r.yeux;
   if (y != null) {
-    return FaceAligner.aligner(image, math.Point(y[0], y[1]), math.Point(y[2], y[3]), taille: r.taille);
+    return FaceAligner.aligner(image, math.Point(y[0], y[1]), math.Point(y[2], y[3]),
+        taille: r.taille);
   }
   return FaceAligner.recadrer(image,
-      gauche: r.cadre[0], haut: r.cadre[1], largeur: r.cadre[2], hauteur: r.cadre[3], taille: r.taille);
+      gauche: r.cadre[0],
+      haut: r.cadre[1],
+      largeur: r.cadre[2],
+      hauteur: r.cadre[3],
+      taille: r.taille);
 }
 
 /// Implémentation FACTICE (développement uniquement) : vecteur construit à

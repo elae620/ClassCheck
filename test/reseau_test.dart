@@ -24,7 +24,8 @@ void main() {
     test('pas d\'Internet / DNS / délai', () {
       expect(messageErreur(const SocketException('Failed host lookup')), messageReseau);
       expect(messageErreur(TimeoutException('x')), messageReseau);
-      expect(messageErreur(http.ClientException('${TimeoutClient.marqueur} (20 s)')), messageReseau);
+      expect(
+          messageErreur(http.ClientException('${TimeoutClient.marqueur} (20 s)')), messageReseau);
     });
 
     test('les autres erreurs d\'authentification restent précises', () {

@@ -3,7 +3,8 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import 'package:classcheck/core/models/sprint2.dart';
+import 'package:classcheck/core/models/statistiques.dart';
+import 'package:classcheck/core/models/etudiant_a_risque.dart';
 import 'package:classcheck/core/utils/formatters.dart';
 
 /// Génération des exports (D-Export). Fonctions pures, testées unitairement.
@@ -34,9 +35,25 @@ class ExportStats {
       ligne([c.libelle, c.seances, _pct(c.taux)]);
     }
     b.writeln();
-    ligne(['Étudiant', 'Classe', 'Présences', 'Retards', 'Absences', 'Absences non justifiées', 'Taux']);
+    ligne([
+      'Étudiant',
+      'Classe',
+      'Présences',
+      'Retards',
+      'Absences',
+      'Absences non justifiées',
+      'Taux'
+    ]);
     for (final e in s.etudiants) {
-      ligne([e.nom, e.classe, e.presents, e.retards, e.absences, e.absencesNonJustifiees, _pct(e.taux)]);
+      ligne([
+        e.nom,
+        e.classe,
+        e.presents,
+        e.retards,
+        e.absences,
+        e.absencesNonJustifiees,
+        _pct(e.taux)
+      ]);
     }
     return b.toString();
   }
@@ -47,7 +64,8 @@ class ExportStats {
     final doc = pw.Document(title: 'ClassCheck - statistiques', author: 'ClassCheck');
     final violet = PdfColor.fromHex('#B9A5E3');
     final lavande = PdfColor.fromHex('#D9CCF0');
-    pw.Widget tableau(List<String> entetes, List<List<String>> lignes) => pw.TableHelper.fromTextArray(
+    pw.Widget tableau(List<String> entetes, List<List<String>> lignes) =>
+        pw.TableHelper.fromTextArray(
           headers: entetes,
           data: lignes,
           headerDecoration: pw.BoxDecoration(color: lavande),
@@ -60,8 +78,10 @@ class ExportStats {
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(32),
         build: (_) => [
-          pw.Text('Rapport d\'assiduité', style: const pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold)),
-          pw.Text('Période : $periode · généré le ${Fmt.jourCourt(DateTime.now())} ${DateTime.now().year}'),
+          pw.Text('Rapport d\'assiduité',
+              style: const pw.TextStyle(fontSize: 22, fontWeight: pw.FontWeight.bold)),
+          pw.Text(
+              'Période : $periode · généré le ${Fmt.jourCourt(DateTime.now())} ${DateTime.now().year}'),
           pw.SizedBox(height: 16),
           pw.Container(
             padding: const pw.EdgeInsets.all(12),
@@ -75,22 +95,42 @@ class ExportStats {
             ]),
           ),
           pw.SizedBox(height: 18),
-          pw.Text('Par cours', style: const pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
+          pw.Text('Par cours',
+              style: const pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
-          tableau(['Cours', 'Séances', 'Présence'],
-              [for (final c in s.parCours) [c.libelle, '${c.seances}', _pct(c.taux)]]),
+          tableau([
+            'Cours',
+            'Séances',
+            'Présence'
+          ], [
+            for (final c in s.parCours) [c.libelle, '${c.seances}', _pct(c.taux)]
+          ]),
           if (aRisque.isNotEmpty) ...[
             pw.SizedBox(height: 18),
-            pw.Text('Étudiants à risque', style: const pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
+            pw.Text('Étudiants à risque',
+                style: const pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
             pw.SizedBox(height: 6),
-            tableau(['Étudiant', 'Classe', 'Cours', 'Absences'], [
+            tableau([
+              'Étudiant',
+              'Classe',
+              'Cours',
+              'Absences'
+            ], [
               for (final r in aRisque) [r.nom, r.classe, r.cours, '${r.absences} / ${r.seuil}'],
             ]),
           ],
           pw.SizedBox(height: 18),
-          pw.Text('Par étudiant', style: const pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
+          pw.Text('Par étudiant',
+              style: const pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
-          tableau(['Étudiant', 'Classe', 'Prés.', 'Ret.', 'Abs.', 'Taux'], [
+          tableau([
+            'Étudiant',
+            'Classe',
+            'Prés.',
+            'Ret.',
+            'Abs.',
+            'Taux'
+          ], [
             for (final e in s.etudiants)
               [e.nom, e.classe, '${e.presents}', '${e.retards}', '${e.absences}', _pct(e.taux)],
           ]),

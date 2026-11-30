@@ -32,14 +32,12 @@ class AuthRepository {
     );
   }
 
-  Future<void> motDePasseOublie(String email) =>
-      _db.auth.resetPasswordForEmail(email.trim());
+  Future<void> motDePasseOublie(String email) => _db.auth.resetPasswordForEmail(email.trim());
 
   Future<void> deconnexion() => _db.auth.signOut();
 
   Future<Profil?> profil(String id) async {
-    final ligne =
-        await _db.from('profils').select(Profil.colonnes).eq('id', id).maybeSingle();
+    final ligne = await _db.from('profils').select(Profil.colonnes).eq('id', id).maybeSingle();
     return ligne == null ? null : Profil.fromMap(ligne);
   }
 

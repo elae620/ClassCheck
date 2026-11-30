@@ -23,6 +23,17 @@ class StatusPill extends StatelessWidget {
     };
   }
 
+  /// Statuts d'une demande (réclamation ou auto-déclaration).
+  factory StatusPill.demande(String statut, {Key? key}) {
+    return switch (statut) {
+      'en_attente' => StatusPill(key: key, label: 'En attente', couleur: AppColors.jaune),
+      'acceptee' || 'validee' => StatusPill(key: key, label: 'Acceptée', couleur: AppColors.menthe),
+      'refusee' => StatusPill(key: key, label: 'Refusée', couleur: AppColors.rose),
+      'transmise' => StatusPill(key: key, label: 'Transmise', couleur: AppColors.lavande),
+      _ => StatusPill(key: key, label: statut),
+    };
+  }
+
   final String label;
   final Color couleur;
   final Color couleurTexte;

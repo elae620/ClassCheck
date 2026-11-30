@@ -37,7 +37,8 @@ Future<String?> demanderMotif(
     context: context,
     isScrollControlled: true,
     backgroundColor: AppColors.fond,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+    shape:
+        const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (ctx) => Padding(
       padding: EdgeInsets.fromLTRB(20, 20, 20, 20 + MediaQuery.of(ctx).viewInsets.bottom),
       child: Form(

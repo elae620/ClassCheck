@@ -123,8 +123,7 @@ class FaceCamera extends ChangeNotifier {
     }
 
     // Android : NV21 direct, ou conversion depuis YUV_420_888 (3 plans).
-    final octets =
-        image.planes.length == 1 ? image.planes.first.bytes : _yuv420VersNv21(image);
+    final octets = image.planes.length == 1 ? image.planes.first.bytes : _yuv420VersNv21(image);
     return InputImage.fromBytes(
       bytes: octets,
       metadata: InputImageMetadata(

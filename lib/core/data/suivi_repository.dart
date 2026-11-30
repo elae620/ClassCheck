@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:classcheck/core/models/sprint2.dart';
+import 'package:classcheck/core/models/reclamation.dart';
+import 'package:classcheck/core/models/auto_declaration.dart';
+import 'package:classcheck/core/models/statistiques.dart';
+import 'package:classcheck/core/models/etudiant_a_risque.dart';
 import 'package:classcheck/core/supabase/supabase_providers.dart';
 import 'package:classcheck/core/utils/formatters.dart';
 
@@ -76,7 +79,9 @@ class SuiviRepository {
 
   Future<List<EtudiantARisque>> etudiantsARisque() async {
     final r = await _db.rpc('etudiants_a_risque');
-    return [for (final l in (r as List)) EtudiantARisque.fromMap((l as Map).cast<String, dynamic>())];
+    return [
+      for (final l in (r as List)) EtudiantARisque.fromMap((l as Map).cast<String, dynamic>())
+    ];
   }
 
   /// Clôture les séances passées que l'enseignant a oublié de clôturer.
@@ -84,26 +89,6 @@ class SuiviRepository {
     final r = await _db.rpc('cloturer_seances_passees');
     return (r as num?)?.toInt() ?? 0;
   }
-}
-
-/// Filtre des statistiques (période, classe, cours).
-class FiltreStats {
-  const FiltreStats({this.debut, this.fin, this.classe, this.coursId});
-  final DateTime? debut;
-  final DateTime? fin;
-  final String? classe;
-  final String? coursId;
-
-  @override
-  bool operator ==(Object other) =>
-      other is FiltreStats &&
-      other.debut == debut &&
-      other.fin == fin &&
-      other.classe == classe &&
-      other.coursId == coursId;
-
-  @override
-  int get hashCode => Object.hash(debut, fin, classe, coursId);
 }
 
 final suiviRepositoryProvider =
@@ -116,9 +101,7 @@ final statsProvider = FutureProvider.autoDispose.family<StatsPresences, FiltreSt
 final reclamationsProvider =
     FutureProvider.autoDispose.family<List<Reclamation>, String?>((ref, statut) {
   ref.watch(currentUserIdProvider);
-  return ref
-      .watch(suiviRepositoryProvider)
-      .reclamations(statuts: statut == null ? null : [statut]);
+  return ref.watch(suiviRepositoryProvider).reclamations(statuts: statut == null ? null : [statut]);
 });
 
 final reclamationProvider = FutureProvider.autoDispose.family<Reclamation, String>(

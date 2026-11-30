@@ -35,8 +35,7 @@ class FaceMath {
 
   /// Plus petite distance entre [sonde] et chacun des embeddings concaténés
   /// dans [references] (N × [dim] valeurs).
-  static double distanceMin(List<double> sonde, List<double> references,
-      {int dim = dimension}) {
+  static double distanceMin(List<double> sonde, List<double> references, {int dim = dimension}) {
     if (sonde.length != dim) throw ArgumentError('La sonde doit contenir $dim valeurs');
     if (references.isEmpty || references.length % dim != 0) {
       throw ArgumentError('Références invalides (${references.length} valeurs)');

@@ -72,7 +72,11 @@ void main() {
     });
 
     test('aplatir exige 192 valeurs par embedding', () {
-      expect(() => FaceMath.aplatir([[1, 2]]), throwsArgumentError);
+      expect(
+          () => FaceMath.aplatir([
+                [1, 2]
+              ]),
+          throwsArgumentError);
       expect(references.length, 960);
     });
   });

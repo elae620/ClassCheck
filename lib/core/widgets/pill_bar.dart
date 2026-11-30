@@ -59,8 +59,7 @@ class PillBar extends StatelessWidget {
                           FittedBox(
                             child: Text(
                               libelle,
-                              style: GoogleFonts.poppins(
-                                  fontSize: 13, fontWeight: FontWeight.w700),
+                              style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700),
                             ),
                           ),
                           if (sousLibelle != null)

@@ -3,12 +3,32 @@ class Fmt {
   Fmt._();
 
   static const _mois = [
-    'janv', 'févr', 'mars', 'avr', 'mai', 'juin',
-    'juil', 'août', 'sept', 'oct', 'nov', 'déc',
+    'janv',
+    'févr',
+    'mars',
+    'avr',
+    'mai',
+    'juin',
+    'juil',
+    'août',
+    'sept',
+    'oct',
+    'nov',
+    'déc',
   ];
   static const _moisCap = [
-    'Janv', 'Févr', 'Mars', 'Avr', 'Mai', 'Juin',
-    'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc',
+    'Janv',
+    'Févr',
+    'Mars',
+    'Avr',
+    'Mai',
+    'Juin',
+    'Juil',
+    'Août',
+    'Sept',
+    'Oct',
+    'Nov',
+    'Déc',
   ];
   static const joursCourts = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 
@@ -49,8 +69,7 @@ class Fmt {
   /// « Ali Ben Salah » → « Ali »
   static String prenom(String nom) => nom.trim().split(RegExp(r'\s+')).first;
 
-  static String initiale(String nom) =>
-      nom.trim().isEmpty ? '?' : nom.trim()[0].toUpperCase();
+  static String initiale(String nom) => nom.trim().isEmpty ? '?' : nom.trim()[0].toUpperCase();
 
   /// Normalise une classe saisie : « dsi2 », « Dsi  2 » → « DSI 2 ».
   static String normaliserClasse(String saisie) {

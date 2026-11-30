@@ -13,6 +13,7 @@ import 'package:classcheck/core/widgets/widgets.dart';
 import 'package:classcheck/features/auth/data/auth_repository.dart';
 import 'package:classcheck/features/student/data/demandes_repository.dart';
 import 'package:classcheck/features/student/data/student_repository.dart';
+import 'package:classcheck/features/student/domain/assiduite.dart';
 
 /// Maquette « Etudiant-Accueil ».
 class EtudiantAccueilScreen extends ConsumerWidget {

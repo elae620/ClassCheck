@@ -170,7 +170,9 @@ flowchart LR
 
 L'architecture est **feature-first** : `lib/core` regroupe le code partagé (thème, routeur,
 modèles, widgets du design system) et chaque fonctionnalité (`auth`, `face`, `student`,
-`teacher`, `director`) est découpée en couches `data`, `domain` et `presentation`.
+`teacher`, `reclamations`, `director`) est découpée en couches `data` (accès aux données),
+`domain` (modèles et règles métier testables) et `presentation` (écrans). Chaque fichier a une
+seule responsabilité : un modèle, un dépôt ou un écran.
 
 ## Modèle de données
 
@@ -285,7 +287,7 @@ flutter test      # 70 tests unitaires
 | `face_math_test.dart`, `face_precision_test.dart` | Distance entre visages, vote sur les captures, alignement, contrôles de qualité |
 | `liveness_test.dart` | Vivacité : clignement, rotation, photo fixe refusée, expiration |
 | `qr_token_test.dart` | Validité du jeton (30 s), décodage du QR |
-| `sprint2_test.dart` | Statistiques, étudiants à risque, export CSV / PDF, réclamations, audit |
+| `suivi_test.dart` | Statistiques, étudiants à risque, export CSV / PDF, réclamations, audit |
 | `reseau_test.dart`, `env_test.dart` | Délai réseau, messages d'erreur, configuration |
 
 Les règles métier du serveur se testent directement dans Supabase : le script
@@ -301,8 +303,9 @@ lib/
 ├── main.dart                 Démarrage (configuration, Supabase, routeur)
 ├── core/                     Code partagé
 │   ├── config/               Lecture de la configuration
-│   ├── data/                 Accès aux séances, suivi (réclamations, statistiques)
-│   ├── models/               Séance, présence, QR, réclamation, statistiques
+│   ├── data/                 Séances, suivi (réclamations, statistiques), justificatifs
+│   ├── models/               Un modèle par fichier : séance, présence, cours, règles,
+│   │                         réclamation, auto-déclaration, notification, audit, statistiques
 │   ├── router/               Routes et contrôle d'accès par rôle
 │   ├── supabase/             Client, session sécurisée, délai réseau
 │   ├── theme/                Couleurs et typographie des maquettes
@@ -311,8 +314,9 @@ lib/
 └── features/
     ├── auth/                 Accueil, connexion, inscription, profil
     ├── face/                 Caméra, IA de reconnaissance, vivacité, enregistrement
-    ├── student/              Accueil, scan, selfie, assiduité, demandes
-    ├── teacher/              Séance, QR, présents, clôture, traitement, statistiques
+    ├── student/              Accueil, scan, selfie, assiduité, auto-déclaration, réclamations
+    ├── teacher/              Séance, QR, présents, clôture, correction, statistiques
+    ├── reclamations/         Traitement des réclamations (enseignant et direction)
     └── director/             Tableau de bord, risque, audit, règles, gestion, export
 assets/models/                Modèle MobileFaceNet (.tflite)
 supabase/

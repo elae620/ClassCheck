@@ -60,7 +60,8 @@ void main() {
       expect((g.x + d.x) / 2, closeTo(56, 2));
     }
 
-    test('visage droit', () => verifierAlignement(const math.Point(150, 180), const math.Point(250, 180)));
+    test('visage droit',
+        () => verifierAlignement(const math.Point(150, 180), const math.Point(250, 180)));
     test('visage incliné de 25° : redressé', () {
       final c = const math.Point(200.0, 200.0);
       const r = 50.0;
@@ -70,10 +71,10 @@ void main() {
         math.Point(c.x + r * math.cos(t), c.y + r * math.sin(t)),
       );
     });
-    test('visage plus proche (yeux 2× plus écartés) : même cadrage', () =>
-        verifierAlignement(const math.Point(100, 150), const math.Point(300, 150)));
-    test('ordre des yeux indifférent', () =>
-        verifierAlignement(const math.Point(250, 160), const math.Point(150, 175)));
+    test('visage plus proche (yeux 2× plus écartés) : même cadrage',
+        () => verifierAlignement(const math.Point(100, 150), const math.Point(300, 150)));
+    test('ordre des yeux indifférent',
+        () => verifierAlignement(const math.Point(250, 160), const math.Point(150, 175)));
 
     test('image miroir symétrique', () {
       const a = math.Point(150.0, 180.0), b = math.Point(250.0, 180.0);
@@ -91,7 +92,8 @@ void main() {
       final chrono = Stopwatch()..start();
       final v = await compute(
         preparerVisage,
-        RequeteVisage(chemin: f.path, taille: 112, yeux: [a.x, a.y, b.x, b.y], cadre: const [0, 0, 1, 1]),
+        RequeteVisage(
+            chemin: f.path, taille: 112, yeux: [a.x, a.y, b.x, b.y], cadre: const [0, 0, 1, 1]),
       );
       chrono.stop();
       final (g, d) = yeuxDansAligne(v);
@@ -111,7 +113,8 @@ void main() {
   group('Contrôles de qualité (FaceQuality)', () {
     test('pose de face acceptée', () {
       expect(
-        FaceQuality.verifierPose(largeurVisage: 200, lacet: 4, tangage: -3, oeilGauche: 0.9, oeilDroit: 0.9),
+        FaceQuality.verifierPose(
+            largeurVisage: 200, lacet: 4, tangage: -3, oeilGauche: 0.9, oeilDroit: 0.9),
         isNull,
       );
     });
@@ -123,7 +126,8 @@ void main() {
       expect(FaceQuality.verifierPose(largeurVisage: 60), 'visage_trop_petit');
     });
     test('yeux fermés refusés', () {
-      expect(FaceQuality.verifierPose(largeurVisage: 200, oeilGauche: 0.1, oeilDroit: 0.2), 'yeux_fermes');
+      expect(FaceQuality.verifierPose(largeurVisage: 200, oeilGauche: 0.1, oeilDroit: 0.2),
+          'yeux_fermes');
     });
 
     test('netteté : image uniforme (floue) < image texturée', () {
@@ -139,8 +143,10 @@ void main() {
       expect(FaceQuality.verifierImage(List.filled(112 * 112, 250), 112, 112), 'mauvais_eclairage');
     });
     test('angle des yeux', () {
-      expect(FaceQuality.angleYeux(const math.Point(0, 0), const math.Point(10, 10)), closeTo(45, 1e-9));
-      expect(FaceQuality.angleYeux(const math.Point(10, 10), const math.Point(0, 0)), closeTo(45, 1e-9));
+      expect(FaceQuality.angleYeux(const math.Point(0, 0), const math.Point(10, 10)),
+          closeTo(45, 1e-9));
+      expect(FaceQuality.angleYeux(const math.Point(10, 10), const math.Point(0, 0)),
+          closeTo(45, 1e-9));
     });
   });
 

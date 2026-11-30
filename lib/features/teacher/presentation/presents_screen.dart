@@ -10,6 +10,7 @@ import 'package:classcheck/core/theme/app_theme.dart';
 import 'package:classcheck/core/utils/formatters.dart';
 import 'package:classcheck/core/widgets/widgets.dart';
 import 'package:classcheck/features/teacher/data/teacher_repository.dart';
+import 'package:classcheck/features/teacher/domain/etudiant_resume.dart';
 import 'package:classcheck/features/teacher/presentation/cloture_action.dart';
 
 enum _Filtre { tous, presents, absents }
@@ -38,9 +39,12 @@ class _PresentsScreenState extends ConsumerState<PresentsScreen> {
               child: AsyncValueView<Seance>(
                 valeur: seance,
                 onReessayer: () => ref.invalidate(seanceProvider(widget.seanceId)),
-                donnees: (s) => _Liste(seance: s, filtre: _filtre, onFiltre: (f) {
-                  setState(() => _filtre = f);
-                }),
+                donnees: (s) => _Liste(
+                    seance: s,
+                    filtre: _filtre,
+                    onFiltre: (f) {
+                      setState(() => _filtre = f);
+                    }),
               ),
             ),
             if (seance.valueOrNull?.estOuverte ?? false)

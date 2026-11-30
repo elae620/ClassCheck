@@ -83,7 +83,23 @@ class ResultatPointage {
   }
 
   /// Erreurs pour lesquelles « Réessayer » doit relancer le scan du QR.
-  bool get doitRescanner => etape == EtapePointage.scan ||
+  bool get doitRescanner =>
+      etape == EtapePointage.scan ||
       const {'ticket_expire', 'ticket_deja_utilise', 'ticket_invalide', 'trop_de_tentatives'}
           .contains(code);
+}
+
+/// Réponse brute d'une RPC de pointage : {ok, erreur, ...}.
+class ReponsePointage {
+  const ReponsePointage(this.donnees);
+  final Map<String, dynamic> donnees;
+  bool get ok => donnees['ok'] == true;
+  String? get erreur => donnees['erreur'] as String?;
+}
+
+/// Compteur de la séance : « 24 présents sur 30 ».
+class CompteurSeance {
+  const CompteurSeance(this.presents, this.total);
+  final int presents;
+  final int total;
 }

@@ -108,8 +108,7 @@ class _EnseignantAccueilScreenState extends ConsumerState<EnseignantAccueilScree
                     return const VueVide(message: 'Aucune séance aujourd\'hui.');
                   }
                   // La première séance non terminée est mise en avant (carte menthe).
-                  final indexActive =
-                      liste.indexWhere((s) => s.etat() != EtatSeance.terminee);
+                  final indexActive = liste.indexWhere((s) => s.etat() != EtatSeance.terminee);
                   return Column(
                     children: [
                       for (var i = 0; i < liste.length; i++) ...[

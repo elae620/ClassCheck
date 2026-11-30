@@ -15,8 +15,8 @@ class QrPayload {
     if (brut == null || !brut.startsWith(prefixe)) return null;
     final parties = brut.substring(prefixe.length).split(':');
     if (parties.length != 2) return null;
-    final uuid = RegExp(
-        r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');
+    final uuid =
+        RegExp(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$');
     final token = RegExp(r'^[0-9a-f]{32}$');
     if (!uuid.hasMatch(parties[0]) || !token.hasMatch(parties[1])) return null;
     return QrPayload(seanceId: parties[0], token: parties[1]);
@@ -53,8 +53,7 @@ class QrToken {
     return ms <= 0 ? 0 : (ms / 1000).ceil();
   }
 
-  bool estValide([DateTime? maintenant]) =>
-      (maintenant ?? DateTime.now()).isBefore(expireA);
+  bool estValide([DateTime? maintenant]) => (maintenant ?? DateTime.now()).isBefore(expireA);
 
   /// Fraction de temps restante (barre de progression).
   double progression([DateTime? maintenant]) =>

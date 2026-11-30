@@ -172,14 +172,13 @@ class _VisageCaptureScreenState extends ConsumerState<VisageCaptureScreen> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        fini
-                                            ? 'Enregistrement…'
-                                            : _consignes[_etape],
+                                        fini ? 'Enregistrement…' : _consignes[_etape],
                                         style: AppText.sousTitre,
                                       ),
                                     ),
                                     StatusPill(
-                                      label: '${fini ? FaceMath.nbCaptures : _etape + 1}/${FaceMath.nbCaptures}',
+                                      label:
+                                          '${fini ? FaceMath.nbCaptures : _etape + 1}/${FaceMath.nbCaptures}',
                                     ),
                                   ],
                                 ),

@@ -10,6 +10,7 @@ import 'package:classcheck/core/utils/formatters.dart';
 import 'package:classcheck/core/widgets/widgets.dart';
 import 'package:classcheck/features/face/presentation/visage_enregistre_screen.dart';
 import 'package:classcheck/features/teacher/data/teacher_repository.dart';
+import 'package:classcheck/features/teacher/domain/etudiant_resume.dart';
 
 /// Maquette « T-Cloture » : bilan de la séance.
 class ClotureScreen extends ConsumerWidget {
@@ -43,7 +44,8 @@ class ClotureScreen extends ConsumerWidget {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                 children: [
-                  const Center(child: CercleResultat(couleur: AppColors.menthe, icone: Icons.check)),
+                  const Center(
+                      child: CercleResultat(couleur: AppColors.menthe, icone: Icons.check)),
                   const SizedBox(height: 18),
                   Text('Séance clôturée', textAlign: TextAlign.center, style: AppText.titre),
                   if (seance != null)
@@ -84,8 +86,7 @@ class ClotureScreen extends ConsumerWidget {
                             children: [
                               Text('Absents automatiques',
                                   style: AppText.sousTitre.copyWith(fontSize: 13)),
-                              Text(auto.isEmpty ? 'Aucun' : auto.join(', '),
-                                  style: AppText.petit),
+                              Text(auto.isEmpty ? 'Aucun' : auto.join(', '), style: AppText.petit),
                             ],
                           ),
                         ),

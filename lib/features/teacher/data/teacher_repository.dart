@@ -4,13 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' hide Presence;
 import 'package:classcheck/core/models/presence.dart';
 import 'package:classcheck/core/models/qr_seance.dart';
 import 'package:classcheck/core/supabase/supabase_providers.dart';
-
-/// Étudiant d'une classe (lecture limitée par la RLS aux classes de l'enseignant).
-class EtudiantResume {
-  const EtudiantResume(this.id, this.nom);
-  final String id;
-  final String nom;
-}
+import 'package:classcheck/features/teacher/domain/etudiant_resume.dart';
 
 class TeacherRepository {
   TeacherRepository(this._db);

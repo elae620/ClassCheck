@@ -8,6 +8,7 @@ import 'package:classcheck/core/theme/app_theme.dart';
 import 'package:classcheck/core/utils/formatters.dart';
 import 'package:classcheck/core/widgets/widgets.dart';
 import 'package:classcheck/features/student/data/student_repository.dart';
+import 'package:classcheck/features/student/domain/assiduite.dart';
 
 /// Maquette « Historique » : filtrable par cours, avec taux d'assiduité.
 class HistoriqueScreen extends ConsumerStatefulWidget {

@@ -3,16 +3,17 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'package:classcheck/core/models/sprint2.dart';
+import 'package:classcheck/core/models/reclamation.dart';
+import 'package:classcheck/core/models/auto_declaration.dart';
+import 'package:classcheck/core/models/notification_app.dart';
+import 'package:classcheck/core/data/justificatifs_storage.dart';
 import 'package:classcheck/core/supabase/supabase_providers.dart';
 
-/// Demandes de l'étudiant : auto-déclarations, réclamations (avec justificatif
-/// dans le bucket privé `justificatifs`) et notifications.
+/// Demandes de l'étudiant : auto-déclarations, réclamations (justificatif envoyé
+/// via [JustificatifsStorage]) et notifications.
 class DemandesRepository {
   DemandesRepository(this._db);
   final SupabaseClient _db;
-
-  static const bucket = 'justificatifs';
 
   String get _uid => _db.auth.currentUser!.id;
 
@@ -48,15 +49,9 @@ class DemandesRepository {
     Uint8List? justificatif,
     String extension = 'jpg',
   }) async {
-    String? chemin;
-    if (justificatif != null) {
-      chemin = '$_uid/${DateTime.now().millisecondsSinceEpoch}.$extension';
-      await _db.storage.from(bucket).uploadBinary(
-            chemin,
-            justificatif,
-            fileOptions: FileOptions(contentType: extension == 'png' ? 'image/png' : 'image/jpeg'),
-          );
-    }
+    final chemin = justificatif == null
+        ? null
+        : await JustificatifsStorage(_db).envoyer(justificatif, extension: extension);
     await _db.from('reclamations').insert({
       'presence_id': presenceId,
       'etudiant_id': _uid,
@@ -90,14 +85,13 @@ class DemandesRepository {
   }
 
   Future<void> toutMarquerLu() async {
-    await _db.from('notifications').update({'lu': true}).eq('destinataire_id', _uid).eq('lu', false);
+    await _db
+        .from('notifications')
+        .update({'lu': true})
+        .eq('destinataire_id', _uid)
+        .eq('lu', false);
   }
 }
-
-/// URL signée (1 h) d'un justificatif : lisible par l'étudiant, l'enseignant
-/// du cours et le directeur (politique Storage).
-Future<String> urlJustificatif(SupabaseClient db, String chemin) =>
-    db.storage.from(DemandesRepository.bucket).createSignedUrl(chemin, 3600);
 
 final demandesRepositoryProvider =
     Provider<DemandesRepository>((ref) => DemandesRepository(ref.watch(supabaseProvider)));
@@ -117,5 +111,5 @@ final notificationsProvider = StreamProvider.autoDispose<List<NotificationApp>>(
   return ref.watch(demandesRepositoryProvider).notifications();
 });
 
-final nbNonLuesProvider = Provider.autoDispose<int>((ref) =>
-    ref.watch(notificationsProvider).valueOrNull?.where((n) => !n.lu).length ?? 0);
+final nbNonLuesProvider = Provider.autoDispose<int>(
+    (ref) => ref.watch(notificationsProvider).valueOrNull?.where((n) => !n.lu).length ?? 0);

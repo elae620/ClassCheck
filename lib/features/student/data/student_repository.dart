@@ -4,21 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' hide Presence;
 import 'package:classcheck/core/models/presence.dart';
 import 'package:classcheck/core/models/seance.dart';
 import 'package:classcheck/core/supabase/supabase_providers.dart';
-
-/// Compteur « 24 présents sur 30 ».
-class Compteur {
-  const Compteur(this.presents, this.total);
-  final int presents;
-  final int total;
-}
-
-/// Réponse brute d'une RPC de pointage : {ok, erreur, ...}.
-class ReponsePointage {
-  const ReponsePointage(this.donnees);
-  final Map<String, dynamic> donnees;
-  bool get ok => donnees['ok'] == true;
-  String? get erreur => donnees['erreur'] as String?;
-}
+import 'package:classcheck/features/student/domain/pointage.dart';
 
 class StudentRepository {
   StudentRepository(this._db);
@@ -42,10 +28,10 @@ class StudentRepository {
     return liste;
   }
 
-  Future<Compteur> compteur(String seanceId) async {
+  Future<CompteurSeance> compteur(String seanceId) async {
     final r = await _db.rpc('compteur_seance', params: {'p_seance_id': seanceId});
     final m = (r as Map).cast<String, dynamic>();
-    return Compteur((m['presents'] ?? 0) as int, (m['total'] ?? 0) as int);
+    return CompteurSeance((m['presents'] ?? 0) as int, (m['total'] ?? 0) as int);
   }
 
   /// Étape 1 : vérifie le QR (30 s) et obtient un ticket (2 min).
@@ -82,33 +68,6 @@ final mesPresencesProvider = FutureProvider.autoDispose<List<Presence>>((ref) {
   return ref.watch(studentRepositoryProvider).mesPresences();
 });
 
-final compteurSeanceProvider = FutureProvider.autoDispose.family<Compteur, String>(
+final compteurSeanceProvider = FutureProvider.autoDispose.family<CompteurSeance, String>(
   (ref, id) => ref.watch(studentRepositoryProvider).compteur(id),
 );
-
-/// Statistiques d'assiduité calculées à partir des présences.
-class Assiduite {
-  const Assiduite(this.presences);
-  final List<Presence> presences;
-
-  int get nbPresents => presences.where((p) => p.statut == 'present').length;
-  int get nbRetards => presences.where((p) => p.statut == 'retard').length;
-  int get nbAbsences => presences.where((p) => p.statut == 'absent').length;
-
-  /// Taux d'assiduité : (présents + retards) / total.
-  double get taux =>
-      presences.isEmpty ? 1.0 : (nbPresents + nbRetards) / presences.length;
-
-  int get tauxPourcent => (taux * 100).round();
-
-  /// Taux par mois (clé : année*100 + mois), pour les barres de progression.
-  Map<int, double> parMois() {
-    final groupes = <int, List<Presence>>{};
-    for (final p in presences) {
-      final d = p.seance?.date ?? p.pointeA;
-      if (d == null) continue;
-      groupes.putIfAbsent(d.year * 100 + d.month, () => []).add(p);
-    }
-    return {for (final e in groupes.entries) e.key: Assiduite(e.value).taux};
-  }
-}

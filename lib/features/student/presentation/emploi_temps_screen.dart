@@ -36,9 +36,7 @@ class _EmploiTempsScreenState extends ConsumerState<EmploiTempsScreen> {
         ? (ref.watch(mesPresencesProvider).valueOrNull ?? const <Presence>[])
         : const <Presence>[];
     final parSeance = {for (final p in presences) p.seanceId: p};
-    final jourAffiche = _vue == _Vue.jour
-        ? Fmt.aujourdhui()
-        : _lundi.add(Duration(days: _jour));
+    final jourAffiche = _vue == _Vue.jour ? Fmt.aujourdhui() : _lundi.add(Duration(days: _jour));
 
     return Scaffold(
       body: SafeArea(

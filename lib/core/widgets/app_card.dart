@@ -31,9 +31,7 @@ class AppCard extends StatelessWidget {
         borderRadius: radius,
         onTap: onTap,
         child: Container(
-          decoration: bordure == null
-              ? null
-              : BoxDecoration(borderRadius: radius, border: bordure),
+          decoration: bordure == null ? null : BoxDecoration(borderRadius: radius, border: bordure),
           padding: padding,
           child: child,
         ),

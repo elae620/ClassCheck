@@ -82,8 +82,7 @@ class Seance {
   bool get estAujourdhui => Fmt.memeJour(date, DateTime.now());
 
   /// Fin de la fenêtre de pointage (null si la séance n'est pas ouverte).
-  DateTime? get finFenetre =>
-      ouverteA?.add(Duration(minutes: fenetreMinutes ?? 15));
+  DateTime? get finFenetre => ouverteA?.add(Duration(minutes: fenetreMinutes ?? 15));
 
   bool get pointageOuvert =>
       estOuverte && finFenetre != null && DateTime.now().isBefore(finFenetre!);
@@ -97,4 +96,12 @@ class Seance {
 
   /// « Flutter · DSI 2 »
   String get coursEtClasse => '$coursNomCourt · $classe';
+
+  /// « Flutter · 12 nov » (ou « Séance » si inconnue).
+  static String titreCourt(Seance? s) =>
+      s == null ? 'Séance' : '${s.coursNomCourt} · ${Fmt.jourCourt(s.date)}';
+
+  /// « Flutter · 12 nov · 10:00 » (ou « Séance » si inconnue).
+  static String titreAvecHeure(Seance? s) =>
+      s == null ? 'Séance' : '${titreCourt(s)} · ${Fmt.heureSql(s.heureDebut)}';
 }

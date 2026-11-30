@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:classcheck/core/data/seance_repository.dart';
+import 'package:classcheck/core/models/regles.dart';
 import 'package:classcheck/core/models/seance.dart';
 import 'package:classcheck/core/theme/app_colors.dart';
 import 'package:classcheck/core/theme/app_theme.dart';
@@ -43,8 +44,7 @@ class _OuvrirSeanceScreenState extends ConsumerState<OuvrirSeanceScreen> {
     }
   }
 
-  int _defautFenetre(Regles r) =>
-      _fenetres.contains(r.fenetrePointage) ? r.fenetrePointage : 15;
+  int _defautFenetre(Regles r) => _fenetres.contains(r.fenetrePointage) ? r.fenetrePointage : 15;
 
   @override
   Widget build(BuildContext context) {
@@ -122,9 +122,8 @@ class _OuvrirSeanceScreenState extends ConsumerState<OuvrirSeanceScreen> {
               child: PillButton(
                 label: 'Générer le QR',
                 chargement: _chargement,
-                onPressed: seance.hasValue && !(seance.value!.estCloturee)
-                    ? () => _generer(regles)
-                    : null,
+                onPressed:
+                    seance.hasValue && !(seance.value!.estCloturee) ? () => _generer(regles) : null,
               ),
             ),
           ],

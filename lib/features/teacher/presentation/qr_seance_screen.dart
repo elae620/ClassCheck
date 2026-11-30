@@ -190,7 +190,8 @@ class _ApercuPresents extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final presences = ref.watch(presencesEnDirectProvider(seance.id)).valueOrNull ?? const <Presence>[];
+    final presences =
+        ref.watch(presencesEnDirectProvider(seance.id)).valueOrNull ?? const <Presence>[];
     final etudiants = ref.watch(etudiantsClasseProvider(seance.classe)).valueOrNull ?? const [];
     final noms = {for (final e in etudiants) e.id: e.nom};
     final presents = presences.where((p) => p.estPresent).toList()
@@ -219,8 +220,8 @@ class _ApercuPresents extends ConsumerWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(Fmt.nomCourt(noms[p.etudiantId] ?? 'Étudiant'),
-                        style: AppText.corps),
+                    child:
+                        Text(Fmt.nomCourt(noms[p.etudiantId] ?? 'Étudiant'), style: AppText.corps),
                   ),
                   StatusPill(
                     label: '${p.pointeA == null ? '' : Fmt.heure(p.pointeA!)} · '

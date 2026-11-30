@@ -45,7 +45,7 @@ const libellesCodes = <String, String>{
   'visage_de_profil': 'Regardez la caméra bien en face.',
   'visage_trop_petit': 'Approchez-vous de la caméra.',
   'yeux_fermes': 'Gardez les yeux ouverts pendant la photo.',
-  // Sprint 2
+  // Demandes, comptes et séances
   'introuvable': 'Élément introuvable (il a peut-être été supprimé).',
   'deja_traitee': 'Cette demande a déjà été traitée.',
   'decision_invalide': 'Décision invalide.',

@@ -25,8 +25,10 @@ void main() {
   });
 
   test('sans --dart-define : clés lues dans assets/config/supabase.json', () async {
-    await Env.charger(bundle: _Bundle({
-      Env.fichierLocal: '{"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_ANON_KEY": "sb_publishable_test"}',
+    await Env.charger(
+        bundle: _Bundle({
+      Env.fichierLocal:
+          '{"SUPABASE_URL": "https://x.supabase.co", "SUPABASE_ANON_KEY": "sb_publishable_test"}',
     }));
     expect(Env.estConfigure, isTrue);
     expect(Env.supabaseUrl, 'https://x.supabase.co');

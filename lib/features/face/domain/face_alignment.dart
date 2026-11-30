@@ -68,8 +68,8 @@ class FaceAligner {
     final cx = gauche + largeur / 2;
     final cy = haut + hauteur / 2;
     final k = cote / taille;
-    return _echantillonner(image, taille,
-        (u, v) => (cx + (u - taille / 2) * k, cy + (v - taille / 2) * k));
+    return _echantillonner(
+        image, taille, (u, v) => (cx + (u - taille / 2) * k, cy + (v - taille / 2) * k));
   }
 
   static VisageAligne _echantillonner(

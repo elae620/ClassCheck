@@ -9,20 +9,20 @@ class AppText {
 
   static TextStyle get grandTitre => GoogleFonts.poppins(
       fontSize: 26, fontWeight: FontWeight.w600, color: AppColors.texte, height: 1.15);
-  static TextStyle get titre => GoogleFonts.poppins(
-      fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.texte);
-  static TextStyle get entete => GoogleFonts.poppins(
-      fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.texte);
-  static TextStyle get sousTitre => GoogleFonts.poppins(
-      fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.texte);
-  static TextStyle get corps => GoogleFonts.poppins(
-      fontSize: 13, fontWeight: FontWeight.w400, color: AppColors.texte);
+  static TextStyle get titre =>
+      GoogleFonts.poppins(fontSize: 20, fontWeight: FontWeight.w600, color: AppColors.texte);
+  static TextStyle get entete =>
+      GoogleFonts.poppins(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.texte);
+  static TextStyle get sousTitre =>
+      GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.texte);
+  static TextStyle get corps =>
+      GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w400, color: AppColors.texte);
   static TextStyle get secondaire => GoogleFonts.poppins(
       fontSize: 12, fontWeight: FontWeight.w400, color: AppColors.texteSecondaire);
   static TextStyle get petit => GoogleFonts.poppins(
       fontSize: 11, fontWeight: FontWeight.w400, color: AppColors.texteSecondaire);
-  static TextStyle get valeur => GoogleFonts.poppins(
-      fontSize: 30, fontWeight: FontWeight.w600, color: AppColors.texte);
+  static TextStyle get valeur =>
+      GoogleFonts.poppins(fontSize: 30, fontWeight: FontWeight.w600, color: AppColors.texte);
   static TextStyle get lien => GoogleFonts.poppins(
       fontSize: 12,
       fontWeight: FontWeight.w500,

@@ -1,6 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:classcheck/core/models/sprint2.dart';
+import 'package:classcheck/core/models/reclamation.dart';
+import 'package:classcheck/core/models/entree_audit.dart';
+import 'package:classcheck/core/models/statistiques.dart';
+import 'package:classcheck/core/models/etudiant_a_risque.dart';
 import 'package:classcheck/features/director/domain/export_stats.dart';
 
 /// Réponse type de la RPC `stats_presences`.

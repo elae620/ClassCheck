@@ -3,30 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:classcheck/core/data/suivi_repository.dart';
-import 'package:classcheck/core/models/sprint2.dart';
+import 'package:classcheck/core/models/statistiques.dart';
+import 'package:classcheck/core/models/reclamation.dart';
+import 'package:classcheck/core/models/etudiant_a_risque.dart';
 import 'package:classcheck/core/theme/app_colors.dart';
 import 'package:classcheck/core/theme/app_theme.dart';
 import 'package:classcheck/core/utils/formatters.dart';
 import 'package:classcheck/core/widgets/widgets.dart';
-
-/// Période d'analyse du tableau de bord et de l'export.
-enum Periode {
-  semaine('Semaine', 7),
-  mois('Mois', 30),
-  semestre('Semestre', 182),
-  tout('Tout', 0);
-
-  const Periode(this.libelle, this.jours);
-  final String libelle;
-  final int jours;
-
-  FiltreStats filtre({String? classe, String? coursId}) => FiltreStats(
-        debut: jours == 0 ? null : Fmt.aujourdhui().subtract(Duration(days: jours)),
-        fin: jours == 0 ? null : Fmt.aujourdhui(),
-        classe: classe,
-        coursId: coursId,
-      );
-}
+import 'package:classcheck/features/director/domain/periode.dart';
 
 /// Maquette « Directeur-Tableau » (Vue d'ensemble).
 class DirecteurTableauScreen extends ConsumerStatefulWidget {
@@ -62,7 +46,8 @@ class _DirecteurTableauScreenState extends ConsumerState<DirecteurTableauScreen>
     // Liste complète des classes / matières pour les filtres.
     final global = ref.watch(statsProvider(_periode.filtre())).valueOrNull;
     final risque = ref.watch(etudiantsARisqueProvider).valueOrNull ?? const <EtudiantARisque>[];
-    final litiges = ref.watch(reclamationsProvider('transmise')).valueOrNull ?? const <Reclamation>[];
+    final litiges =
+        ref.watch(reclamationsProvider('transmise')).valueOrNull ?? const <Reclamation>[];
     final nbRisque = {for (final r in risque) r.etudiantId}.length;
 
     return Scaffold(
@@ -95,7 +80,8 @@ class _DirecteurTableauScreenState extends ConsumerState<DirecteurTableauScreen>
                 valeur: _periode,
                 onChanged: (p) => setState(() => _periode = p),
               ),
-              if (global != null && (global.parClasse.length > 1 || global.parCours.length > 1)) ...[
+              if (global != null &&
+                  (global.parClasse.length > 1 || global.parCours.length > 1)) ...[
                 const SizedBox(height: 8),
                 PillTabs<String?>(
                   options: [
@@ -200,12 +186,18 @@ class _DirecteurTableauScreenState extends ConsumerState<DirecteurTableauScreen>
                 crossAxisSpacing: 10,
                 childAspectRatio: 1.05,
                 children: [
-                  const _Raccourci(Icons.warning_amber_rounded, 'À risque', '/directeur/risque', AppColors.rose),
-                  const _Raccourci(Icons.gavel_rounded, 'Réclamations', '/directeur/reclamations', AppColors.jaune),
-                  const _Raccourci(Icons.history_rounded, 'Audit', '/directeur/audit', AppColors.lavande),
-                  const _Raccourci(Icons.tune_rounded, 'Règles', '/directeur/regles', AppColors.menthe),
-                  const _Raccourci(Icons.manage_accounts_outlined, 'Gestion', '/directeur/gestion', AppColors.violet),
-                  const _Raccourci(Icons.file_download_outlined, 'Export', '/directeur/export', AppColors.blanc),
+                  const _Raccourci(
+                      Icons.warning_amber_rounded, 'À risque', '/directeur/risque', AppColors.rose),
+                  const _Raccourci(Icons.gavel_rounded, 'Réclamations', '/directeur/reclamations',
+                      AppColors.jaune),
+                  const _Raccourci(
+                      Icons.history_rounded, 'Audit', '/directeur/audit', AppColors.lavande),
+                  const _Raccourci(
+                      Icons.tune_rounded, 'Règles', '/directeur/regles', AppColors.menthe),
+                  const _Raccourci(Icons.manage_accounts_outlined, 'Gestion', '/directeur/gestion',
+                      AppColors.violet),
+                  const _Raccourci(
+                      Icons.file_download_outlined, 'Export', '/directeur/export', AppColors.blanc),
                 ],
               ),
             ],
@@ -271,7 +263,8 @@ class _Raccourci extends StatelessWidget {
         children: [
           Icon(icone, size: 26),
           const SizedBox(height: 6),
-          Text(libelle, style: AppText.petit.copyWith(color: AppColors.texte), textAlign: TextAlign.center),
+          Text(libelle,
+              style: AppText.petit.copyWith(color: AppColors.texte), textAlign: TextAlign.center),
         ],
       ),
     );

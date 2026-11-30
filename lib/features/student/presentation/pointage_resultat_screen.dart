@@ -47,9 +47,7 @@ class PointageResultatScreen extends ConsumerWidget {
               Text(r.ok ? 'Présence validée' : 'Pointage refusé', style: AppText.titre),
               const SizedBox(height: 6),
               Text(
-                r.ok
-                    ? details
-                    : 'Votre présence n\'a pas été enregistrée',
+                r.ok ? details : 'Votre présence n\'a pas été enregistrée',
                 textAlign: TextAlign.center,
                 style: AppText.secondaire,
               ),
