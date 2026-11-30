@@ -12,7 +12,8 @@ déclarer sa présence à distance. Chaque étape est tracée dans un **journal 
 ---
 
 **Documentation :** [cas d'utilisation par rôle](docs/CAS_UTILISATION.md) ·
-[guide des fichiers](docs/GUIDE_DES_FICHIERS.md) (rôle de chaque fichier du code).
+[guide des fichiers](docs/GUIDE_DES_FICHIERS.md) (rôle de chaque fichier du code) ·
+[scénario de test](docs/SCENARIO_TEST.md) (étapes 1 à 20).
 
 ## 1. Prérequis
 
