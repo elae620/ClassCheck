@@ -19,6 +19,12 @@ déclarer sa présence à distance. Chaque étape est tracée dans un **journal 
 
 ## 2. Base de données Supabase
 
+**Installation rapide sur un projet vide** : coller tout `supabase/setup_complet.sql`
+(les migrations 001 → 008 regroupées) dans **SQL Editor → New query**, puis **Run**.
+La dernière requête affiche un récapitulatif (11 tables, 6 comptes, séances à venir, bucket).
+
+Installation pas à pas :
+
 1. Ouvrir **SQL Editor** dans le tableau de bord Supabase.
 2. Exécuter **dans l'ordre** les fichiers de `supabase/migrations/` :
 
