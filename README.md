@@ -18,6 +18,9 @@ impossible à faire à distance et un suivi entièrement traçable.
 
 ---
 
+> **Démarche de réalisation et usage de l'IA :** voir le
+> [répertoire IA](repertoire%20AI/DEMARCHE_ASSISTANCE_IA.md) (sprints, méthode, questions de compréhension).
+
 ## Sommaire
 
 1. [Présentation](#présentation)
