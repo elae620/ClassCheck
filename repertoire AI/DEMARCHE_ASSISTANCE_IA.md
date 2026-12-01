@@ -262,17 +262,57 @@ défendre. Les réponses sont résumées.
 > problème a été identifié au passage : la confirmation par e-mail, à désactiver pour des
 > adresses de test.
 
-**Q9. Pourquoi l'exécution prend-elle beaucoup de temps ?**
-> Deux causes mesurées : la compilation Android (33 s par recompilation, réduite à 16 s avec
-> le cache Gradle) et le décodage de la photo sur le fil de l'interface, déplacé dans un
-> isolate. Le mode *debug* est aussi plus lent que le mode *release*, à privilégier pour
-> tester la caméra.
+**Q9. Donne-moi la structure des fichiers et le rôle de chaque fichier.**
+> L'application suit une architecture **feature-first** :
+>
+> | Dossier | Rôle | Exemples |
+> |---|---|---|
+> | `lib/main.dart` | Démarrage : configuration, Supabase, routeur | — |
+> | `lib/core/config`, `core/supabase` | Lecture des clés, client Supabase, session chiffrée, délai réseau | `env.dart`, `timeout_client.dart` |
+> | `lib/core/router` | Routes et contrôle d'accès selon le rôle | `app_router.dart` |
+> | `lib/core/models` | Un modèle de données par fichier | `seance.dart`, `presence.dart`, `reclamation.dart`, `statistiques.dart` |
+> | `lib/core/data` | Accès aux données partagé par plusieurs rôles | `seance_repository.dart`, `suivi_repository.dart`, `justificatifs_storage.dart` |
+> | `lib/core/widgets`, `core/theme` | Design system des maquettes | `pill_button.dart`, `status_pill.dart`, `app_colors.dart` |
+> | `lib/features/<fonctionnalité>/data` | Dépôts : appels aux tables et aux fonctions SQL | `student_repository.dart`, `teacher_repository.dart` |
+> | `lib/features/<fonctionnalité>/domain` | Règles métier pures, testées unitairement | `face_alignment.dart`, `liveness.dart`, `assiduite.dart`, `periode.dart` |
+> | `lib/features/<fonctionnalité>/presentation` | Un écran par fichier | `scan_screen.dart`, `qr_seance_screen.dart`, `audit_screen.dart` |
+> | `assets/models` | Modèle d'IA MobileFaceNet | `mobilefacenet.tflite` |
+> | `supabase/migrations` | Schéma, sécurité (RLS), fonctions et triggers SQL | `001_tables.sql` à `008_seed_sprint2.sql` |
+> | `test/` | Tests unitaires | `face_precision_test.dart`, `suivi_test.dart` |
+>
+> Les fonctionnalités sont `auth` (comptes), `face` (reconnaissance faciale), `student`,
+> `teacher`, `reclamations` (traitement partagé enseignant / direction) et `director`. Chaque
+> fichier a une seule responsabilité, ce qui permet de retrouver rapidement le code d'un
+> écran ou d'une règle.
 
 **Q10. (Revue de code) Ce fichier de modèles contient des parties sans relation : faut-il le séparer ?**
 > Oui. L'analyse a montré le même défaut dans plusieurs fichiers d'écrans et de dépôts. Le
 > code a été réorganisé selon le **principe de responsabilité unique** : un modèle, un dépôt
 > ou un écran par fichier, avec des noms explicites. Le comportement est resté identique,
 > vérifié par l'analyse statique, les tests (77) et la compilation de l'application.
+
+**Q11. Donne-moi un scénario d'exécution avec les fichiers appelés à chaque étape et leur rôle à ce moment.**
+> Chaque action suit le même chemin : **écran** (`presentation/`) → **provider** Riverpod →
+> **dépôt** (`data/`) → **Supabase** (table protégée par la RLS ou fonction SQL), avec les
+> triggers d'audit. Exemple sur le cœur du système, le pointage :
+>
+> | Étape | Fichiers appelés, dans l'ordre | Rôle à ce moment |
+> |---|---|---|
+> | 1. Lancement | `main.dart` → `env.dart` → `app_router.dart` | Lire la configuration, initialiser Supabase, choisir l'écran selon la connexion et le rôle |
+> | 2. Ouverture de séance | `ouvrir_seance_screen.dart` → `teacher_repository.dart` → `ouvrir_seance` (SQL) | L'enseignant fixe la fenêtre de pointage ; le serveur vérifie ses droits et ouvre la séance |
+> | 3. QR dynamique | `qr_seance_screen.dart` → `teacher_repository.genererQr()` → `generer_qr` (SQL) → `qr_seance.dart` | Un jeton aléatoire valable 30 s est créé et affiché sous forme de QR, renouvelé automatiquement |
+> | 4. Scan | `scan_screen.dart` → `QrPayload.decoder()` → `student_repository.scannerQr()` → `scanner_qr` (SQL) → `pointage.dart` | Le QR est lu et vérifié (séance ouverte, fenêtre, jeton valide, pas de double pointage) ; un ticket de 2 min est délivré |
+> | 5. Vivacité | `selfie_screen.dart` → `face_camera.dart` → `liveness.dart` | ML Kit suit le visage ; le défi aléatoire (clignement ou rotation) prouve qu'il est vivant |
+> | 6. Empreinte | `face_repository.dart` → `face_embedding_service.dart` → `face_quality.dart`, `face_alignment.dart` | La photo est contrôlée, alignée, transformée en 192 nombres par MobileFaceNet, puis supprimée |
+> | 7. Décision | `student_repository.validerPointage()` → `valider_pointage` (SQL) | Le serveur compare l'empreinte aux 5 captures (seuil et vote), enregistre la présence et l'audit |
+> | 8. Résultat | `pointage_resultat_screen.dart` → `messages_erreur.dart` | Affiche « Présence validée » ou la raison précise du refus |
+> | 9. Suivi en direct | `presents_screen.dart` → `teacher_repository.presencesEnDirect()` | La présence apparaît en temps réel chez l'enseignant |
+> | 10. Clôture | `cloture_action.dart` → `cloturer_seance` (SQL) → `cloture_screen.dart` | Les non-pointés passent absents, puis le bilan s'affiche |
+>
+> Le même principe s'applique aux autres parcours : une réclamation passe par
+> `nouvelle_reclamation_screen.dart` → `demandes_repository.dart` →
+> `justificatifs_storage.dart`, puis par `reclamation_detail_screen.dart` →
+> `suivi_repository.dart` → `traiter_reclamation` (SQL).
 
 ---
 
